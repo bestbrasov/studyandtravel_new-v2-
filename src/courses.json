@@ -1,8 +1,54 @@
 {
-  "season": "Winter Season 2026",
+  "season": "Spring Season 2027",
   "seasonCode": "",
-  "notice": "Momentan niciun grup local BEST nu organizează un curs în acest sezon. Revino în curând pentru noi destinații!",
-  "deadlines": "Înscrieri: 13 Sep 2026, 23:00 — 11 Oct 2026, 23:00",
-  "lastUpdated": "2026-09-22T16:53:02.175Z",
-  "courses": []
+  "notice": "",
+  "deadlines": "Înscrieri: 1 Nov 2026, 23:00 — 29 Nov 2026, 23:00",
+  "lastUpdated": "2026-11-02T06:49:19.231Z",
+  "courses": [
+    {
+      "title": "How to TrAIn Your Grid: The Hidden World of Sustainable Energy",
+      "city": "Zagreb",
+      "country": "Croatia",
+      "dates": "4 - 12 April 2027",
+      "fee": "90.0€",
+      "link": "https://www.best.eu.org/event/details.jsp?activity=k3bk10u",
+      "img": ""
+    },
+    {
+      "title": "Beyond the taste: Fermentation, Innovation and Sustainability",
+      "city": "Thessaloniki",
+      "country": "Greece",
+      "dates": "11 - 19 April 2027",
+      "fee": "90.0€",
+      "link": "https://www.best.eu.org/event/details.jsp?activity=i4afz1r",
+      "img": ""
+    },
+    {
+      "title": "Project Piltover: Engineering Sustainable Smart Cities",
+      "city": "Athens",
+      "country": "Greece",
+      "dates": "18 - 26 April 2027",
+      "fee": "72.0€",
+      "link": "https://www.best.eu.org/event/details.jsp?activity=k3bk10z",
+      "img": ""
+    },
+    {
+      "title": "The Physics of Boo! Science has never been this scary",
+      "city": "Valencia",
+      "country": "Spain",
+      "dates": "25 April - 2 May 2027",
+      "fee": "80.0€",
+      "link": "https://www.best.eu.org/event/details.jsp?activity=m2co302",
+      "img": ""
+    },
+    {
+      "title": "AI need a hero: Innovating the Future with AI",
+      "city": "Turin",
+      "country": "Italy",
+      "dates": "2 - 9 May 2027",
+      "fee": "80.0€",
+      "link": "https://www.best.eu.org/event/details.jsp?activity=i4afz1o",
+      "img": ""
+    }
+  ]
 }
