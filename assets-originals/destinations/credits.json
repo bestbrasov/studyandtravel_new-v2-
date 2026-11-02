@@ -1,0 +1,32 @@
+[
+  {
+    "city": "Zagreb",
+    "author": "martin bennie",
+    "source": "https://unsplash.com/photos/b5pNdvkMDs0",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "city": "Thessaloniki",
+    "author": "Miltiadis Fragkidis",
+    "source": "https://unsplash.com/photos/zk7TNJp0nMw",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "city": "Athens",
+    "author": "Magnus Engø",
+    "source": "https://unsplash.com/photos/kLT5Lne_ESk",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "city": "Valencia",
+    "author": "Tom Podmore",
+    "source": "https://unsplash.com/photos/K358aM-cPRA",
+    "license": "https://unsplash.com/license"
+  },
+  {
+    "city": "Turin",
+    "author": "Fabio Fistarol",
+    "source": "https://unsplash.com/photos/VjA_PSSsOHI",
+    "license": "https://unsplash.com/license"
+  }
+]

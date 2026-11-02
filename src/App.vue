@@ -129,25 +129,19 @@
       <h2 class="text-center" style="margin-bottom: 20px;">{{ t('text093') }}</h2>
       <p v-if="coursesList.length > 0" class="text-center" style="margin-bottom: 28px; color: var(--pink-pop); font-weight: 700; letter-spacing: 1px;">{{ t('text094') }}</p>
 
-      <div v-if="coursesList.length > 0" class="swiper mySwiper">
-        <div class="swiper-wrapper">
-          <article
-              v-for="(course, index) in coursesList"
-              :key="index"
-              class="swiper-slide mouse-hover"
-          >
-            <img :src="getCourseImg(course)" @error="handleImageError" :alt="course.city" class="course-image" loading="lazy" width="800" height="1100">
-            <span class="slide-content">
-              <span class="badge">{{ course.country }}</span>
-              <span class="course-city">{{ course.city }}</span>
-              <span style="font-size: 0.85rem; opacity: 0.9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                {{ course.title }}
-              </span>
+      <div v-if="coursesList.length > 0" class="destination-grid">
+        <article v-for="course in coursesList" :key="course.link" class="destination-card">
+          <button type="button" class="destination-trigger" @click="openModal(course)" :aria-label="t('text095') + ' ' + course.city + ': ' + course.title">
+            <img :src="getCourseImg(course)" @error="handleImageError" :alt="course.city" class="destination-image" loading="lazy" width="800" height="500">
+            <span class="destination-copy">
+              <span class="destination-country">{{ course.country }}</span>
+              <span class="destination-city">{{ course.city }}</span>
+              <span class="destination-title">{{ course.title }}</span>
+              <span class="destination-dates">{{ course.dates }}</span>
+              <span class="destination-action">{{ t('text095') }}</span>
             </span>
-            <button type="button" class="course-open" @click="openModal(course)"><span class="sr-only">{{ t('text095') }} {{ course.title }}, {{ course.city }}</span></button>
-          </article>
-        </div>
-        <div class="swiper-pagination"></div>
+          </button>
+        </article>
       </div>
 
       <div v-else class="no-courses-box">
@@ -840,50 +834,6 @@ onMounted(async () => {
     document.documentElement.style.setProperty('--header-height', `${entry.target.getBoundingClientRect().height}px`);
   });
   headerObserver.observe(headerElement.value);
-  if (coursesList.value.length > 0) {
-    const [{ default: Swiper }] = await Promise.all([import('swiper/bundle'), import('swiper/css/bundle')]);
-    new Swiper(".mySwiper", {
-      effect: "coverflow",
-      a11y: { slideRole: 'group', slideLabelMessage: null, paginationBulletMessage: t('pagination') },
-      grabCursor: true,
-      simulateTouch: true,
-      allowTouchMove: true,
-      touchRatio: 1.1,
-      threshold: 2,
-      shortSwipes: true,
-      longSwipesRatio: 0.2,
-      preventClicks: false,
-      preventClicksPropagation: false,
-      centeredSlides: true,
-      slidesPerView: 3.4,
-      initialSlide: 1,
-      loop: coursesList.value.length > 3,
-      coverflowEffect: {
-        rotate: 18,
-        stretch: -52,
-        depth: 190,
-        modifier: 1,
-        slideShadows: false,
-      },
-      pagination: { el: ".swiper-pagination", clickable: true },
-      mousewheel: {
-        forceToAxis: false,
-        releaseOnEdges: true,
-        sensitivity: 1,
-      },
-      keyboard: {
-        enabled: true,
-        onlyInViewport: true,
-      },
-      breakpoints: {
-        0: { slidesPerView: 1.1 },
-        640: { slidesPerView: 1.9 },
-        1024: { slidesPerView: 2.8 },
-        1360: { slidesPerView: 3.4 }
-      }
-    });
-  }
-
   let petalLayoutKey = '';
   const createPetals = () => {
     const container = sakuraContainer.value;
@@ -1140,6 +1090,19 @@ nav {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 40px; padding: 20px;
 }
+.destination-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+.destination-card { overflow: hidden; border-radius: 24px; background: #fffafbcc; border: 1px solid #ff9a9e44; box-shadow: var(--shadow-pop); transition: transform .2s ease, box-shadow .2s ease; }
+.destination-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px #92365b18; }
+.destination-trigger { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; color: var(--text-main); cursor: pointer; font: inherit; }
+.destination-trigger:focus-visible { outline: 3px solid #92365b; outline-offset: -4px; }
+.destination-image { display: block; width: 100%; height: 210px; object-fit: cover; }
+.destination-copy { display: flex; flex-direction: column; flex: 1; gap: 10px; padding: 22px; width: 100%; }
+.destination-country { color: #92365b; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; }
+.destination-city { font: 700 1.7rem/1.15 'Baloo 2', sans-serif; }
+.destination-title { line-height: 1.5; }
+.destination-dates { font-size: .9rem; color: #596170; margin-top: auto; padding-top: 8px; }
+.destination-action { align-self: flex-start; border-radius: 24px; padding: 9px 20px; background: linear-gradient(45deg, var(--pink-pop), #ec77ab); color: white; font-family: 'Baloo 2', sans-serif; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .destination-card:hover { transform: none; } }
 .swiper {
   width: 100%;
   max-width: 1320px;

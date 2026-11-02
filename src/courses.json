@@ -12,7 +12,7 @@
       "dates": "4 - 12 April 2027",
       "fee": "90.0€",
       "link": "https://www.best.eu.org/event/details.jsp?activity=k3bk10u",
-      "img": ""
+      "img": "/images/destinations/zagreb.webp"
     },
     {
       "title": "Beyond the taste: Fermentation, Innovation and Sustainability",
@@ -21,7 +21,7 @@
       "dates": "11 - 19 April 2027",
       "fee": "90.0€",
       "link": "https://www.best.eu.org/event/details.jsp?activity=i4afz1r",
-      "img": ""
+      "img": "/images/destinations/thessaloniki.webp"
     },
     {
       "title": "Project Piltover: Engineering Sustainable Smart Cities",
@@ -30,7 +30,7 @@
       "dates": "18 - 26 April 2027",
       "fee": "72.0€",
       "link": "https://www.best.eu.org/event/details.jsp?activity=k3bk10z",
-      "img": ""
+      "img": "/images/destinations/athens.webp"
     },
     {
       "title": "The Physics of Boo! Science has never been this scary",
@@ -39,7 +39,7 @@
       "dates": "25 April - 2 May 2027",
       "fee": "80.0€",
       "link": "https://www.best.eu.org/event/details.jsp?activity=m2co302",
-      "img": ""
+      "img": "/images/destinations/valencia.webp"
     },
     {
       "title": "AI need a hero: Innovating the Future with AI",
@@ -48,7 +48,7 @@
       "dates": "2 - 9 May 2027",
       "fee": "80.0€",
       "link": "https://www.best.eu.org/event/details.jsp?activity=i4afz1o",
-      "img": ""
+      "img": "/images/destinations/turin.webp"
     }
   ]
 }
