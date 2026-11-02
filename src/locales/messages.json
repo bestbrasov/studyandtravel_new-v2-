@@ -730,5 +730,25 @@
   "twitterDescription": {
     "ro": "Descoperă cursurile BEST din Europa, condițiile de participare și ghidul de aplicare.",
     "en": "Discover BEST courses in Europe, participation requirements and the application guide."
+  },
+  "applicationDates": {
+    "ro": "Calendarul aplicării",
+    "en": "Application timeline"
+  },
+  "applicationEnds": {
+    "ro": "Înscrierile se încheie:",
+    "en": "Application ends:"
+  },
+  "selectionAt": {
+    "ro": "Selecția participanților:",
+    "en": "Selection of participants:"
+  },
+  "daysLeft": {
+    "ro": "Mai ai {days} zile să aplici",
+    "en": "You have {days} days left to apply"
+  },
+  "dayLeft": {
+    "ro": "Mai ai o zi să aplici",
+    "en": "You have one day left to apply"
   }
 }

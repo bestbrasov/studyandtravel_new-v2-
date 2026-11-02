@@ -151,6 +151,8 @@ async function updateCourses() {
 
   // Deadlines
   let deadlines = '';
+  let applicationEnds = '';
+  let selectionAt = '';
   const deadH3 = $('h3:contains("Season deadlines")');
   if (deadH3.length) {
     const deadPanel = deadH3.closest('.panel');
@@ -159,6 +161,15 @@ async function updateCourses() {
       .trim();
     const appBegins = deadText.match(/Application begins:\s*([0-9A-Za-z\s,:]+?)(?=Application ends|$)/);
     const appEnds = deadText.match(/Application ends:\s*([0-9A-Za-z\s,:]+?)(?=Selection of participants|$)/);
+    const selection = deadText.match(/Selection of participants:\s*(\d{1,2}\s+[A-Za-z]{3}\s+\d{4},\s*\d{2}:\d{2})/);
+    const toLocalISO = value => {
+      const match = value?.trim().match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4}),\s*(\d{2}):(\d{2})$/);
+      if (!match) return '';
+      const month = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(match[2]) + 1;
+      return month ? `${match[3]}-${String(month).padStart(2, '0')}-${match[1].padStart(2, '0')}T${match[4]}:${match[5]}:00` : '';
+    };
+    applicationEnds = toLocalISO(appEnds?.[1]);
+    selectionAt = toLocalISO(selection?.[1]);
     if (appBegins && appEnds) {
       deadlines = `Înscrieri: ${appBegins[1].trim()} — ${appEnds[1].trim()}`;
     }
@@ -189,6 +200,8 @@ async function updateCourses() {
     seasonCode: targetSeasonArg || '',
     notice: notice,
     deadlines: deadlines,
+    applicationEnds,
+    selectionAt,
     lastUpdated: new Date().toISOString(),
     courses: courses
   };

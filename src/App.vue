@@ -95,10 +95,6 @@
         <h3>{{ averageFeeDisplay }}</h3>
         <p>{{ t('text020') }}</p>
       </div>
-      <div class="stat-item">
-        <h3>{{ t('text021') }}</h3>
-        <p>{{ t('text022') }}</p>
-      </div>
       </template>
     </section>
 
@@ -120,6 +116,21 @@
       </div>
     </section>
 
+
+    <section v-if="coursesData.applicationEnds && coursesData.selectionAt" class="application-timeline" :aria-label="t('applicationDates')">
+      <div class="application-countdown">
+        <span>{{ currentSeasonName }}</span>
+        <strong>{{ daysLeft > 0 ? t(daysLeft === 1 ? 'dayLeft' : 'daysLeft').replace('{days}', locale === 'ro' && daysLeft >= 20 ? `${daysLeft} de` : daysLeft) : t('text018') }}</strong>
+      </div>
+      <div class="application-date">
+        <span>{{ t('applicationEnds') }}</span>
+        <time :datetime="coursesData.applicationEnds">{{ formatApplicationDate(coursesData.applicationEnds) }}</time>
+      </div>
+      <div class="application-date">
+        <span>{{ t('selectionAt') }}</span>
+        <time :datetime="coursesData.selectionAt">{{ formatApplicationDate(coursesData.selectionAt) }}</time>
+      </div>
+    </section>
 
     <section id="courses" class="section-padding" data-aos="fade-up">
       <svg class="travel-route travel-route-right" viewBox="0 0 100 480" fill="none" aria-hidden="true" focusable="false">
@@ -533,6 +544,12 @@ const seasonDeadlines = computed(() => {
   return '';
 });
 const now = ref(Date.now());
+const daysLeft = computed(() => Math.max(0, Math.ceil((new Date(coursesData.applicationEnds).getTime() - now.value) / 86400000)));
+function formatApplicationDate(value) {
+  return new Intl.DateTimeFormat(locale.value === 'ro' ? 'ro-RO' : 'en-GB', {
+    day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false,
+  }).format(new Date(value));
+}
 let seasonClock;
 const isSeasonClosed = computed(() => {
   const end = seasonDeadlines.value.split('—').at(-1)?.trim();
@@ -1044,6 +1061,17 @@ h1, h2, h3, h4 { font-family: 'Baloo 2', sans-serif; font-weight: 700; }
 .highlight { color: var(--pink-pop); }
 .section-padding { padding: 48px max(6%, calc((100% - 1180px) / 2)); position: relative; z-index: 2; }
 .text-center { text-align: center; }
+.application-timeline { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 24px; align-items: center; width: 88%; max-width: 1200px; margin: 12px auto 24px; padding: 28px 32px; border: 1px solid #ff9a9e66; border-radius: 24px; background: linear-gradient(110deg, #ffe6ebcc, #fffafbcc); box-shadow: var(--shadow-pop); }
+.application-countdown, .application-date { display: flex; flex-direction: column; gap: 8px; }
+.application-countdown > span { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: #92365b; }
+.application-countdown strong { font: 700 1.8rem/1.2 'Baloo 2', sans-serif; color: #92365b; }
+.application-date { border-left: 1px solid #ff9a9e66; padding-left: 24px; }
+.application-date > span { font-weight: 800; }
+.application-date time { font-size: .95rem; }
+@media (max-width: 767px) {
+  .application-timeline { grid-template-columns: 1fr; gap: 20px; padding: 24px; }
+  .application-date { border-left: 0; border-top: 1px solid #ff9a9e66; padding: 16px 0 0; }
+}
 h2 { font-size: 3rem; margin-bottom: 40px; letter-spacing: -1px; color: #1a202c; }
 
 .btn-pop {
