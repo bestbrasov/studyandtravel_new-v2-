@@ -121,6 +121,54 @@
     </section>
 
 
+    <section id="courses" class="section-padding" data-aos="fade-up">
+      <svg class="travel-route travel-route-right" viewBox="0 0 100 480" fill="none" aria-hidden="true" focusable="false">
+        <path class="travel-route-line" d="M70 20C5 80 95 125 55 190S5 270 60 330S95 410 30 460"/>
+        <circle cx="70" cy="20" r="5"/><circle cx="30" cy="460" r="5"/>
+      </svg>
+      <h2 class="text-center" style="margin-bottom: 20px;">{{ t('text093') }}</h2>
+      <p v-if="coursesList.length > 0" class="text-center" style="margin-bottom: 28px; color: var(--pink-pop); font-weight: 700; letter-spacing: 1px;">{{ t('text094') }}</p>
+
+      <div v-if="coursesList.length > 0" class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <article
+              v-for="(course, index) in coursesList"
+              :key="index"
+              class="swiper-slide mouse-hover"
+          >
+            <img :src="getCourseImg(course)" @error="handleImageError" :alt="course.city" class="course-image" loading="lazy" width="800" height="1100">
+            <span class="slide-content">
+              <span class="badge">{{ course.country }}</span>
+              <span class="course-city">{{ course.city }}</span>
+              <span style="font-size: 0.85rem; opacity: 0.9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
+                {{ course.title }}
+              </span>
+            </span>
+            <button type="button" class="course-open" @click="openModal(course)"><span class="sr-only">{{ t('text095') }} {{ course.title }}, {{ course.city }}</span></button>
+          </article>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+
+      <div v-else class="no-courses-box">
+        <div class="no-courses-icon">
+          <i class="fa-solid fa-calendar-xmark"></i>
+        </div>
+        <h3>{{ t('text096') }} {{ currentSeasonName }}</h3>
+        <p class="no-courses-desc">
+          {{ coursesNotice ? translateText(coursesNotice) : t('emptyFallback') }}
+        </p>
+        <div v-if="seasonDeadlines" class="no-courses-deadlines">
+          <i class="fa-regular fa-clock"></i> {{ translateText(seasonDeadlines) }}
+        </div>
+        <div>
+          <a href="https://www.best.eu.org/courses/list.jsp" target="_blank" rel="noopener noreferrer" class="btn-pop mouse-hover" style="display: inline-block; margin-top: 10px;">
+            {{ t('text097') }}
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section id="process" class="section-padding" data-aos="fade-up">
       <svg class="travel-route travel-route-left" viewBox="0 0 100 480" fill="none" aria-hidden="true" focusable="false">
         <path class="travel-route-line" d="M25 20C95 70 5 120 45 180S100 260 45 320S5 400 70 460"/>
@@ -213,54 +261,6 @@
         <div class="cost-card"><h3>{{ t('text089') }}</h3><p>{{ t('text059') }}</p></div>
         <div class="cost-card"><h3>{{ t('text090') }}</h3><p>{{ t('text056') }}</p></div>
         <div class="cost-card"><h3>{{ t('text091') }}</h3><p>{{ t('text057') }}</p><p>{{ t('text092') }}</p></div>
-      </div>
-    </section>
-
-    <section id="courses" class="section-padding" data-aos="fade-up">
-      <svg class="travel-route travel-route-right" viewBox="0 0 100 480" fill="none" aria-hidden="true" focusable="false">
-        <path class="travel-route-line" d="M70 20C5 80 95 125 55 190S5 270 60 330S95 410 30 460"/>
-        <circle cx="70" cy="20" r="5"/><circle cx="30" cy="460" r="5"/>
-      </svg>
-      <h2 class="text-center" style="margin-bottom: 20px;">{{ t('text093') }}</h2>
-      <p v-if="coursesList.length > 0" class="text-center" style="margin-bottom: 28px; color: var(--pink-pop); font-weight: 700; letter-spacing: 1px;">{{ t('text094') }}</p>
-
-      <div v-if="coursesList.length > 0" class="swiper mySwiper">
-        <div class="swiper-wrapper">
-          <article
-              v-for="(course, index) in coursesList"
-              :key="index"
-              class="swiper-slide mouse-hover"
-          >
-            <img :src="getCourseImg(course)" @error="handleImageError" :alt="course.city" class="course-image" loading="lazy" width="800" height="1100">
-            <span class="slide-content">
-              <span class="badge">{{ course.country }}</span>
-              <span class="course-city">{{ course.city }}</span>
-              <span style="font-size: 0.85rem; opacity: 0.9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">
-                {{ course.title }}
-              </span>
-            </span>
-            <button type="button" class="course-open" @click="openModal(course)"><span class="sr-only">{{ t('text095') }} {{ course.title }}, {{ course.city }}</span></button>
-          </article>
-        </div>
-        <div class="swiper-pagination"></div>
-      </div>
-
-      <div v-else class="no-courses-box">
-        <div class="no-courses-icon">
-          <i class="fa-solid fa-calendar-xmark"></i>
-        </div>
-        <h3>{{ t('text096') }} {{ currentSeasonName }}</h3>
-        <p class="no-courses-desc">
-          {{ coursesNotice ? translateText(coursesNotice) : t('emptyFallback') }}
-        </p>
-        <div v-if="seasonDeadlines" class="no-courses-deadlines">
-          <i class="fa-regular fa-clock"></i> {{ translateText(seasonDeadlines) }}
-        </div>
-        <div>
-          <a href="https://www.best.eu.org/courses/list.jsp" target="_blank" rel="noopener noreferrer" class="btn-pop mouse-hover" style="display: inline-block; margin-top: 10px;">
-            {{ t('text097') }}
-          </a>
-        </div>
       </div>
     </section>
 
@@ -470,8 +470,8 @@ const menuToggle = ref(null);
 const isMenuOpen = ref(false);
 const activeSection = ref('hero');
 const navigationItems = [
-  { id: 'hero', label: 'Acasă' }, { id: 'process', label: 'Ghid' },
-  { id: 'costs', label: 'Costuri' }, { id: 'courses', label: 'Destinații' },
+  { id: 'hero', label: 'Acasă' }, { id: 'courses', label: 'Destinații' },
+  { id: 'process', label: 'Ghid' }, { id: 'costs', label: 'Costuri' },
   { id: 'faq', label: 'FAQ' }, { id: 'responsible', label: 'Contact' },
 ];
 const tabsElement = ref(null);
@@ -1149,8 +1149,14 @@ nav {
   overflow: visible;
 }
 .swiper.mySwiper {
+  height: auto;
+  padding-top: 22px;
+  padding-bottom: 46px;
+  overflow: visible;
   touch-action: pan-y;
 }
+.mySwiper .swiper-wrapper { height: auto; }
+.mySwiper .swiper-slide { height: 380px; }
 .swiper-slide {
   background-position: center; background-size: cover;
   width: 300px; height: 440px; border-radius: 22px;
